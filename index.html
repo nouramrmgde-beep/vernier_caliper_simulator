@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكي القياس بالقدمة ذات الورنية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>محاكي القياس بالقدمة ذات الورنية (Vernier Caliper)</h1>
+            <p>تدرب على قراءة القياسات بدقة 0.02 مم و 0.05 مم </p>
+        </header>
+
+        <section class="controls-bar">
+            <div class="control-group">
+                <label for="precision-select">دقة القدمة:</label>
+                <select id="precision-select">
+                    <option value="0.02">النوع الأول: دقة 0.02 مم (50 شرطة)</option>
+                    <option value="0.05">النوع الثاني: دقة 0.05 مم (20 شرطة)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <button id="new-piece-btn" class="btn primary">قطعة حديدية جديدة 🔄</button>
+                <button id="zoom-in-btn" class="btn secondary" title="تكبير">تكبير + 🔍</button>
+                <button id="zoom-out-btn" class="btn secondary" title="تصغير">تصغير - 🔍</button>
+                <button id="reset-view-btn" class="btn secondary" title="إعادة ضبط العرض">إعادة الضبط ⟲</button>
+            </div>
+        </section>
+
+        <main class="simulator-area">
+            <div class="canvas-wrapper" id="canvas-wrapper">
+                <canvas id="caliperCanvas" width="960" height="410"></canvas>
+            </div>
+            <div class="hint-text">
+                💡 <strong>طريقة التحكم:</strong> استخدم أزرار <b>(تكبير + / تصغير -)</b> أو <b>بكرة الماوس</b> للتكبير، و<b>اسحب بالماوس أو بإصبعك</b> لتحريك القدمة ومشاهدة تطابق الشرط بوضوح.
+            </div>
+        </main>
+
+        <section class="answer-section">
+            <div class="input-box">
+                <label for="user-answer">أدخل قراءة القياس بالمليمتر (mm):</label>
+                <div class="input-row">
+                    <input type="number" id="user-answer" step="0.01" placeholder="مثال: 42.64" autocomplete="off">
+                    <button id="check-btn" class="btn success">تحقق من الإجابة ✔</button>
+                </div>
+            </div>
+
+            <div id="feedback-box" class="feedback hidden"></div>
+        </section>
+
+        <section class="stats-bar">
+            <div class="stat">الإجابات الصحيحة: <span id="score-correct">0</span></div>
+            <div class="stat">المحاولات الخاطئة: <span id="score-wrong">0</span></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
